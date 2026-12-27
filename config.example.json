@@ -1,0 +1,9 @@
+{
+  "camera_ip": "CAMERA_IP",
+  "camera_user": "admin",
+  "camera_password": "CHANGE_ME",
+  "mqtt_host": "MQTT_IP",
+  "mqtt_port": 1883,
+  "person_code": "336700",
+  "animal_code": "337600"
+}

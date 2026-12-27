@@ -1,0 +1,7 @@
+streams:
+  veranda_ptz:
+    - "rtsp://admin:PASSWORD@CAMERA_IP:554/cam/realmonitor?channel=1&subtype=0#backchannel=0"
+  veranda_fixe:
+    - "rtsp://admin:PASSWORD@CAMERA_IP:554/cam/realmonitor?channel=2&subtype=0#backchannel=0"
+  veranda_audio_bidirectionnel:
+    - "rtsp://admin:PASSWORD@CAMERA_IP:554/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif"

@@ -1,0 +1,32 @@
+type: vertical-stack
+cards:
+  - type: custom:advanced-camera-card
+    cameras:
+      - camera_entity: camera.REPLACE_WITH_ONVIF_ENTITY
+        live_provider: go2rtc
+        go2rtc:
+          url: http://GO2RTC_IP:1984
+          stream: veranda_ptz
+          modes: [mse]
+        capabilities:
+          disable: [2-way-audio]
+    view:
+      default: live
+    menu:
+      buttons:
+        call:
+          enabled: false
+        microphone:
+          enabled: false
+    elements:
+      - type: custom:advanced-camera-card-menu-icon
+        icon: mdi:microphone
+        title: Microphone sécurisé
+        tap_action:
+          action: fire-dom-event
+          imou_talk_toggle: true
+  - type: custom:imou-talk-card
+    stream: veranda_audio_bidirectionnel
+    server: http://GO2RTC_IP:1984
+    gain: 4
+    hidden: true
