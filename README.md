@@ -11,10 +11,17 @@ This project provides local camera events and controls through DVRIP, ONVIF and 
 | Feature | Component |
 | --- | --- |
 | Person, animal and motion events, including per-lens person/animal sensors | Python bridge + MQTT |
-| PTZ, smart tracking, spotlight and siren | Python bridge + DVRIP |
+| PTZ, spotlight and siren | Python bridge + DVRIP |
+| Smart tracking (physical control not working) | Known limitation — see below |
 | Four night vision modes and saved mode restoration | Python bridge + ONVIF |
 | Live video from both lenses | RTSP + go2rtc |
 | Amplified outgoing microphone audio | Custom card + WebRTC Camera + go2rtc |
+
+### Known limitation — Smart Tracking
+
+The Smart Tracking switch in Home Assistant does not control actual physical PTZ auto-tracking on the tested Imou Ranger Dual Pro. Although DVRIP accepts changes to the `LeSmartTrack` configuration and confirms the updated value, the camera does not change its physical tracking behavior.
+
+Extensive testing did not identify a working local command. Enable or disable Smart Tracking manually through the Imou Life application. Do not rely on the Home Assistant switch to disable physical tracking. All other validated local features remain unaffected.
 
 Install Part A for detection and controls. Add Part B for video, then Part C for the microphone if desired. Commands in Part A run on your Linux Docker host (or an SSH session to that host), not in the Home Assistant YAML editor. Dashboard instructions run in the Home Assistant web interface.
 
@@ -143,7 +150,7 @@ French names and the fixed `imou/veranda` topic are retained from the tested ins
 | Animal passes in view | Animal sensor activates if camera AI detects it |
 | Per-lens sensors | Corresponding objective 0 or 1 changes when its event arrives |
 | PTZ direction button | PTZ lens moves briefly |
-| Smart tracking switch | Check actual camera behaviour as well as switch state |
+| Smart tracking switch | Known limitation: switch state changes do not control physical tracking; use Imou Life |
 | White spotlight | Turns on and off |
 | Siren | Short audible alert; warn nearby people before testing |
 | Night vision selector | Check actual image and illumination for each mode |
